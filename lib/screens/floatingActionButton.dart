@@ -1,4 +1,5 @@
 import 'package:depi_flutter_app/core/colors.dart';
+import 'package:depi_flutter_app/cubit/goals_cubit/goals_cubit.dart';
 import 'package:flutter/material.dart';
 
 class Floatingactionbutton extends StatelessWidget {
@@ -6,7 +7,11 @@ class Floatingactionbutton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return
+    
+    
+    
+     Container(
       decoration: BoxDecoration(
         //  color:My_Colors.mainColor900.withOpacity(0.3),
         boxShadow: [
@@ -69,6 +74,8 @@ class Floatingactionbutton extends StatelessWidget {
                       SizedBox(height: 20),
 
                       TextField(
+                        controller: GoalsCubit.get(context).addTextControler,
+
                         decoration: InputDecoration(
                           hintText: "what do you want to achieve",
                           hintStyle: TextStyle(
@@ -108,6 +115,8 @@ class Floatingactionbutton extends StatelessWidget {
                           Expanded(
                             child: ElevatedButton(
                               onPressed: () {
+
+
                                 Navigator.of(context).pop();
                               },
                               style: ElevatedButton.styleFrom(
@@ -130,224 +139,16 @@ class Floatingactionbutton extends StatelessWidget {
                           Expanded(
                             child: ElevatedButton(
                               onPressed: () {
-                                showDialog(
-                                  context: context,
-                                  builder: (_) {
-                                    return Dialog(
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(25),
-                                      ),
-                                      elevation: 16,
-                                      child: Container(
-                                        padding: EdgeInsets.all(24),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Container(
-                                              decoration: BoxDecoration(
-                                                color: My_Colors.redAccentColor
-                                                    .withOpacity(0.1),
-                                                borderRadius:
-                                                    BorderRadius.circular(16),
-                                              ),
-                                              padding: EdgeInsets.all(16),
-
-                                              child: Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Container(
-                                                    padding: EdgeInsets.all(8),
-                                                    decoration: BoxDecoration(
-                                                      color: My_Colors
-                                                          .redAccentColor,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            12,
-                                                          ),
-                                                    ),
-                                                    child: Icon(
-                                                      Icons.edit,
-                                                      color:
-                                                          My_Colors.whiteColor,
-                                                    ),
-                                                  ),
-
-                                                  SizedBox(width: 16),
-                                                  Column(
-                                                    // mainAxisAlignment: MainAxisAlignment
-                                                    //     .center,
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        'Manage Goal',
-                                                        style: TextStyle(
-                                                          fontSize: 18,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: My_Colors
-                                                              .redColor,
-                                                        ),
-                                                      ),
-                                                      // SizedBox(height: 5),
-                                                      Text(
-                                                        'what would you like to do?',
-                                                        style: TextStyle(
-                                                          fontSize: 12,
-                                                          color: My_Colors
-                                                              .greyColor600,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            SizedBox(height: 20),
-                                            Container(
-                                              padding: EdgeInsets.all(16),
-                                              decoration: BoxDecoration(
-                                                color: My_Colors.whiteColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(12),
-                                              ),
-                                              child: Row(
-                                                children: [
-                                                  Container(
-                                                    padding: EdgeInsets.all(8),
-                                                    decoration: BoxDecoration(
-                                                      color: My_Colors
-                                                          .mainColor600,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            8,
-                                                          ),
-                                                    ),
-                                                    child: Center(
-                                                      child: Text(
-                                                        "#1",
-                                                        style: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontSize: 14,
-                                                          color: My_Colors
-                                                              .whiteColor,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  SizedBox(width: 16),
-                                                  Text(
-                                                    'Task One',
-                                                    style: TextStyle(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color:
-                                                          My_Colors.blackColor,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            SizedBox(height: 20),
-                                            Row(
-                                              children: [
-                                                Expanded(
-                                                  child: ElevatedButton(
-                                                    onPressed: () {
-                                                      Navigator.of(
-                                                        context,
-                                                      ).pop();
-                                                    },
-                                                    style: ElevatedButton.styleFrom(
-                                                      backgroundColor:
-                                                          My_Colors.whiteColor,
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                            vertical: 14,
-                                                          ),
-                                                      shape: RoundedRectangleBorder(
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              10,
-                                                            ),
-                                                      ),
-                                                    ),
-                                                    child: Text(
-                                                      'Cancel ',
-                                                      style: TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        color: My_Colors
-                                                            .greyColor600,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-
-                                                SizedBox(width: 10),
-                                                Expanded(
-                                                  child: ElevatedButton(
-                                                    onPressed: () {
-                                                      Navigator.of(
-                                                        context,
-                                                      ).pop();
-                                                    },
-                                                    style: ElevatedButton.styleFrom(
-                                                      backgroundColor:
-                                                          My_Colors.redColor,
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                            vertical: 14,
-                                                          ),
-                                                      shape: RoundedRectangleBorder(
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              10,
-                                                            ),
-                                                      ),
-                                                    ),
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        Icon(
-                                                          Icons.delete,
-                                                          color: My_Colors
-                                                              .whiteColor,
-                                                        ),
-                                                        Text(
-                                                          'Remove ',
-                                                          style: TextStyle(
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color: My_Colors
-                                                                .whiteColor,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            SizedBox(width: 10),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                );
-                                //Navigator.of(context).pop();
+                                // Insert the new goal into the database
+                                // and refresh the goals list
+                                //clear the text field
+                                // Then close the dialog
+                                GoalsCubit.get(context).InsertData(GoalsCubit.get(context).addTextControler.text);
+                                GoalsCubit.get(context).getData();
+                                GoalsCubit.get(context).addTextControler.clear();
+                                Navigator.of(context).pop();
                               },
+
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: My_Colors.mainColor600,
                                 padding: EdgeInsets.symmetric(vertical: 14),
